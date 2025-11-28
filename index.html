@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de costos de Paquetes de Servicios - Kaab Marketing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #2b2b2b);
+            background-attachment: fixed;
+            color: #e6e6e6;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+            text-align: center;
+            color: #000;
+        }
+        .logo {
+            width: 250px;
+            margin-bottom: 20px;
+        }
+        .package {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+            background-color: #f8f8f8;
+        }
+        .package:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .package.selected {
+            border-color: #007bff;
+            background-color: #e7f3ff;
+        }
+        .option {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef2f7;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .details {
+            font-size: 14px;
+            margin-top: 10px;
+            padding-left: 10px;
+        }
+        ul { margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="LOGOK.png" alt="Logo Kaab Marketing" class="logo">
+
+        <h1>Simulador de Costos - Kaab Marketing</h1>
+        <p>Selecciona un paquete y agrega servicios adicionales para calcular el costo total.</p>
+
+        <h2>Paquetes Disponibles</h2>
+
+        <!-- ECONÓMICO -->
+        <div class="package" id="economico" onclick="selectPackage('economico')">
+            <h3>🟢 Paquete Económico - $1,500/mes</h3>
+            <div class="details">
+                <strong>Incluye:</strong>
+                <ul>
+                    <li>Configuración de Redes (FB e IG)</li>
+                    <li>8 publicaciones al mes</li>
+                    <li>2 historias por semana</li>
+                    <li>Publicidad básica (cliente paga presupuesto)</li>
+                    <li>Atención básica mensajes</li>
+                    <li>Revisión de resultados mensual</li>
+                    <li>5 plantillas genéricas en Canva</li>
+                </ul>
+                <em>Recomendado para negocios que inician.</em>
+            </div>
+        </div>
+
+        <!-- INTERMEDIO -->
+        <div class="package" id="intermedio" onclick="selectPackage('intermedio')">
+            <h3>🟡 Paquete Intermedio - $3,500/mes</h3>
+            <div class="details">
+                <strong>Incluye:</strong>
+                <ul>
+                    <li>Gestión completa FB, IG y TikTok</li>
+                    <li>6 imágenes y 2 videos mensuales</li>
+                    <li>2 historias semanales</li>
+                    <li>Publicidad en FB e IG (cliente paga presupuesto)</li>
+                    <li>Mejora de marca (plantilla + portada)</li>
+                    <li>Atención de mensajes</li>
+                    <li>Reporte mensual</li>
+                    <li>Guía básica de logística</li>
+                </ul>
+                <em>Recomendado para negocios que quieren crecer.</em>
+            </div>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="package" id="premium" onclick="selectPackage('premium')">
+            <h3>🔵 Paquete Premium - $7,000/mes</h3>
+            <div class="details">
+                <strong>Incluye:</strong>
+                <ul>
+                    <li>Gestión profesional FB, IG y TikTok</li>
+                    <li>10 publicaciones (6 imágenes + 4 videos)</li>
+                    <li>Historias 3 veces por semana</li>
+                    <li>Publicidad estratégica</li>
+                    <li>Branding Lite (paleta + tipografías + 3 plantillas)</li>
+                    <li>Sesión fotográfica trimestral</li>
+                    <li>Gestión de mensajes y seguimiento</li>
+                    <li>Asesoría mensual</li>
+                    <li>Logística completa</li>
+                </ul>
+                <em>Recomendado para negocios que quieren escalar ventas y presencia.</em>
+            </div>
+        </div>
+
+        <h2>Opciones Adicionales</h2>
+        <div class="option">
+            <label for="zona">Zona para Visita Presencial:</label>
+            <select id="zona">
+                <option value="0">No requiere visita - $0</option>
+                <option value="0">Mérida (centro y norte) - $0</option>
+                <option value="100">Kanasín / Conkal / Umán - $100</option>
+                <option value="150">Progreso / Motul / Hunucmá / Cholul / Caucel - $150</option>
+                <option value="200">Tixkokob / Tecoh / Acanceh / Temozón / Dzidzantún - $200</option>
+                <option value="300">Más de 50 km de Mérida - $300</option>
+            </select>
+        </div>
+
+        <div class="option">
+            <label>Servicios Adicionales:</label><br>
+            <input type="checkbox" id="video_pro" value="300"> Video profesional ($300)<br>
+            <input type="checkbox" id="fotos" value="500"> Sesión de fotos (20 fotos) ($500)<br>
+            <input type="checkbox" id="fotos_edicion" value="250"> Edición de fotos enviadas ($250)<br>
+            <input type="checkbox" id="plantillas" value="400"> Pack de 20 plantillas ($400)<br>
+            <input type="checkbox" id="chat_auto" value="250"> Chat automatizado avanzado ($250)<br>
+            <input type="checkbox" id="catalogo" value="400"> Catálogo digital ($400)<br>
+            <input type="checkbox" id="web" value="2000"> Página Web Profesional ($2000)<br>
+        </div>
+
+        <button onclick="calculate()">Calcular Costo Total</button>
+
+        <div id="result" style="display: none;">
+            <h2>Resumen de Costos</h2>
+            <p id="summary"></p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPackage = null;
+
+        const packages = {
+            economico: { name: 'Económico', mensual: 1500 },
+            intermedio: { name: 'Intermedio', mensual: 3500 },
+            premium: { name: 'Premium', mensual: 7000 }
+        };
+
+        function selectPackage(pkg) {
+            document.querySelectorAll('.package').forEach(p => p.classList.remove('selected'));
+            document.getElementById(pkg).classList.add('selected');
+            selectedPackage = pkg;
+        }
+
+        function calculate() {
+            if (!selectedPackage) {
+                alert('Por favor, selecciona un paquete.');
+                return;
+            }
+
+            const pkg = packages[selectedPackage];
+            let total = pkg.mensual;
+
+            const zonaCost = parseFloat(document.getElementById('zona').value);
+            total += zonaCost;
+
+            const servicios = ['video_pro', 'fotos', 'fotos_edicion', 'plantillas', 'chat_auto', 'catalogo', 'web'];
+            let serviciosTotal = 0;
+            let serviciosList = [];
+
+            servicios.forEach(s => {
+                if (document.getElementById(s).checked) {
+                    serviciosTotal += parseInt(document.getElementById(s).value);
+                    serviciosList.push(s);
+                }
+            });
+
+            total += serviciosTotal;
+
+            const summary = `
+                Paquete seleccionado: ${pkg.name}<br>
+                Costo mensual: $${pkg.mensual} MXN<br>
+                Costo por zona: $${zonaCost} MXN<br>
+                Servicios adicionales: $${serviciosTotal} MXN (${serviciosList.join(', ') || 'Ninguno'})<br>
+                <strong>Total estimado: $${total} MXN</strong>
+            `;
+
+            document.getElementById('summary').innerHTML = summary;
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
